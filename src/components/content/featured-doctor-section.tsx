@@ -1,18 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  OtherDentalSpecialists,
+  type DentistTranslations,
+} from "@/components/content/public-dentist-team";
 import { getLocalizedText } from "@/content/demo-content";
+import { featuredHomepageDentist as doctor } from "@/content/homepage-content";
+import {
+  featuredDentist,
+  publicDentists,
+  sobiaPracticeStartYear,
+} from "@/content/public-dentists";
 import type { Locale } from "@/i18n/config";
-import type { DoctorRecord } from "@/modules/doctors/doctor.types";
-
-type FeaturedDoctorSectionProps = {
-  doctor: DoctorRecord;
-  locale: Locale;
-};
 
 export function FeaturedDoctorSection({
-  doctor,
   locale,
-}: FeaturedDoctorSectionProps) {
+  t,
+}: {
+  locale: Locale;
+  t: DentistTranslations;
+}) {
   const name = getLocalizedText(doctor.name, locale);
   const title = getLocalizedText(doctor.title, locale);
   const qualification = getLocalizedText(doctor.qualification, locale);
@@ -24,7 +31,6 @@ export function FeaturedDoctorSection({
     locale === "ur"
       ? {
           registration: "رجسٹریشن",
-          meetDentist: "اپنے ڈینٹسٹ سے ملیں",
           experience: "تجربہ",
           years: "سال",
           practicingSince: "پریکٹس کا آغاز",
@@ -32,39 +38,29 @@ export function FeaturedDoctorSection({
         }
       : {
           registration: "Registration",
-          meetDentist: "Meet Your Dentist",
           experience: "Experience",
           years: "Years",
           practicingSince: "Practicing since",
           book: "Book Consultation",
         };
 
-  const experienceStartYear = 2015;
   const currentYear = new Date().getFullYear();
-  const experienceYears = Math.max(0, currentYear - experienceStartYear);
+  const experienceYears = Math.max(0, currentYear - sobiaPracticeStartYear);
 
   return (
     <section
       id="dentist"
+      aria-labelledby="featured-dentist-heading"
       className="scroll-mt-28 bg-white py-10 sm:py-12 md:py-14 lg:py-16"
       data-testid="featured-doctor-section"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p
-          className={`
-              mb-3
-              text-sm
-              text-center
-              font-semibold
-              uppercase
-              py-3
-              tracking-[0.18em]
-              text-[var(--teal)]
-              ${locale === "ur" ? "sm:text-right" : "sm:text-left"}
-            `}
+        <h2
+          id="featured-dentist-heading"
+          className="mb-3 py-3 text-center text-sm font-semibold tracking-[0.18em] text-[var(--teal)] uppercase sm:text-start"
         >
-          {labels.meetDentist}
-        </p>
+          {t("meetDentist")}
+        </h2>
         <article className="grid overflow-hidden rounded-[1.5rem] border border-[var(--teal)]/35 bg-[var(--primary-ink)] p-3 shadow-[0_32px_80px_-44px_var(--primary-ink)] sm:rounded-[1.75rem] sm:p-4 md:p-5 lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-7 lg:rounded-[2rem] lg:p-6 xl:grid-cols-[minmax(360px,440px)_minmax(0,1fr)] xl:gap-8">
           {/* Doctor Image */}
           <div className="relative min-h-[300px] overflow-hidden rounded-[1.25rem] border-2 border-[var(--teal-dark)] bg-[var(--aqua-light)] sm:min-h-[360px] sm:rounded-[1.5rem] md:min-h-[420px] lg:min-h-[500px] xl:min-h-[520px]">
@@ -72,7 +68,7 @@ export function FeaturedDoctorSection({
               src={doctor.image}
               alt={imageAlt}
               fill
-              priority
+              loading="eager"
               sizes="(max-width: 1023px) 100vw, (max-width: 1279px) 400px, 440px"
               className="object-cover object-top"
             />
@@ -96,9 +92,9 @@ export function FeaturedDoctorSection({
               ) : null}
 
               {/* Name */}
-              <h2 className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-white sm:text-3xl lg:text-[2.15rem] xl:text-[2.35rem]">
+              <h3 className="mt-2 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-white sm:text-3xl lg:text-[2.15rem] xl:text-[2.35rem]">
                 {name}
-              </h2>
+              </h3>
 
               {/* Qualification */}
               {qualification ? (
@@ -169,7 +165,7 @@ export function FeaturedDoctorSection({
                   {experienceYears}+ {labels.years}
                   <span className="font-medium text-white/60">
                     {" "}
-                    · {labels.practicingSince} {experienceStartYear}
+                    · {labels.practicingSince} {sobiaPracticeStartYear}
                   </span>
                 </p>
               </div>
@@ -219,6 +215,13 @@ export function FeaturedDoctorSection({
             </div>
           </div>
         </article>
+        <OtherDentalSpecialists
+          dentists={publicDentists.filter(
+            (dentist) => dentist !== featuredDentist,
+          )}
+          locale={locale}
+          t={t}
+        />
       </div>
     </section>
   );

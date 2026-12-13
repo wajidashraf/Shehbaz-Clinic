@@ -111,9 +111,10 @@ for (const site of locales) {
     await expect(
       dentist.locator('img[src*="featureDoctor.avif"]'),
     ).toBeVisible();
+    await expect(dentist.getByText("PM&DC — 13365-D")).toBeVisible();
     await expect(
-      page.locator(`a[href^="/${site.locale}/dentists/"]`),
-    ).toHaveCount(0);
+      dentist.locator(`a[href^="/${site.locale}/dentists/"]`),
+    ).toHaveCount(2);
     await expect(
       page.locator(`a[href^="/${site.locale}/services/"]`),
     ).toHaveCount(0);
@@ -174,6 +175,8 @@ test("mobile controls are topmost and accept real clicks at 320px and 375px", as
     });
     const sectionBook = page
       .locator("#dentist")
+      .getByRole("article")
+      .first()
       .getByRole("link", { name: "Book Consultation" });
     const footerAbout = page
       .locator("footer")

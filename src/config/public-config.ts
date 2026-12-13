@@ -42,7 +42,7 @@ export const clinicConfig = {
 
   googleReviews: {
     rating: 4.7,
-    total: 150,
+    total: 166,
   },
 
   openingHours: {

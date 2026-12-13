@@ -1,39 +1,51 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import { DoctorProfile } from "@/components/content/doctor-profile";
-import { demoDentists } from "@/content/demo-content";
+import { publicDentists } from "@/content/public-dentists";
+import en from "@/messages/en.json";
 
-const labels = {
-  about: "About this dentist",
-  book: "Book Appointment",
-  bookingDescription: "Continue with this dentist selected.",
-  bookingTitle: "Plan an appointment",
-  education: "Education and training",
-  focusAreas: "Areas of focus",
-  profile: "Doctor profile",
-  registration: "Registration",
-  workingDays: "Working days",
-};
+const t = createTranslator({
+  locale: "en",
+  messages: en,
+  namespace: "Dentists",
+});
 
 describe("DoctorProfile", () => {
-  it("offers booking on a clinician's full profile", () => {
-    render(<DoctorProfile doctor={demoDentists[0]!} labels={labels} locale="en" />);
-
-    expect(screen.getByRole("heading", { level: 1, name: "Dr. Sobia Zulfiqar" })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "About this dentist" })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Education and training" })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Areas of focus" })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Plan an appointment" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Book Appointment" })).toHaveAttribute(
-      "href",
-      "/en/book?dentist=sobia-zulfiqar",
-    );
-  });
-
-  it("never offers booking on Dr. Manzoor Shahbaz's informational profile", () => {
-    render(<DoctorProfile doctor={demoDentists[3]!} labels={labels} locale="en" />);
-
-    expect(screen.getByRole("heading", { level: 1, name: "Dr. Manzoor Shahbaz" })).toBeVisible();
-    expect(screen.queryByRole("link", { name: "Book Appointment" })).not.toBeInTheDocument();
-  });
+  it.each(publicDentists)(
+    "offers booking and the two other profiles for $slug",
+    (doctor) => {
+      render(<DoctorProfile doctor={doctor} locale="en" t={(key) => t(key)} />);
+      const profile = screen.getAllByRole("article")[0]!;
+      expect(
+        within(profile).getByRole("heading", { name: doctor.name.en }),
+      ).toBeVisible();
+      expect(
+        within(profile).getByRole("link", { name: "Book Appointment" }),
+      ).toHaveAttribute("href", "/en/book");
+      expect(
+        within(profile).getByRole("link", { name: "Back to Dentists" }),
+      ).toHaveAttribute("href", "/en/dentists");
+      const sundayOnly = doctor.slug === "rana-muhammad-adnan";
+      expect(
+        within(profile).getByRole("heading", { name: "Clinic Availability" }),
+      ).toBeVisible();
+      expect(
+        within(profile).getByText(sundayOnly ? "Sunday only" : "7 days a week"),
+      ).toBeVisible();
+      expect(within(profile).queryAllByText("10:00 AM – 5:00 PM")).toHaveLength(
+        sundayOnly ? 1 : 0,
+      );
+      const other = screen.getByRole("region", {
+        name: "Other Dental Specialists",
+      });
+      expect(within(other).getAllByRole("article")).toHaveLength(2);
+      expect(
+        within(other).queryByRole("heading", { name: doctor.name.en }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.getByRole("region", { name: "Comprehensive Dental Care" }),
+      ).toHaveTextContent("Explore services offered by Shahbaz Dental Clinic.");
+    },
+  );
 });

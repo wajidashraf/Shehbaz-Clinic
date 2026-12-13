@@ -8,7 +8,6 @@ import { TestimonialsSection } from "@/components/layout/testimonials-section";
 import { ButtonLink } from "@/components/ui/button-link";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { demoServices } from "@/content/demo-content";
-import { featuredHomepageDentist } from "@/content/homepage-content";
 import type { Locale } from "@/i18n/config";
 import { ClinicHighlights } from "@/components/ui/ClinicHighlights";
 import { AboutSection } from "@/components/ui/about-section";
@@ -22,7 +21,7 @@ type HomePageProps = { params: Promise<{ locale: Locale }> };
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const home = await getTranslations("Home");
+  const [home, dentists] = await Promise.all([getTranslations("Home"), getTranslations("Dentists")]);
 
   return (
     <main id="main-content">
@@ -56,7 +55,7 @@ export default async function HomePage({ params }: HomePageProps) {
           </div>
         </div>
       </section>
-      <FeaturedDoctorSection doctor={featuredHomepageDentist} locale={locale} />
+      <FeaturedDoctorSection locale={locale} t={dentists} />
 
 
       <TestimonialsSection locale={locale} />

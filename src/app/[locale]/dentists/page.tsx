@@ -1,80 +1,84 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { DentistsCarousel } from "@/components/content/dentists-carousel";
-import { ButtonLink } from "@/components/ui/button-link";
+import {
+  DentistBanner,
+  DentistPortrait,
+  DentistTeamCard,
+} from "@/components/content/public-dentist-team";
+import { buildDentistMetadata } from "@/config/seo";
+import { clinicLeadership, publicDentists } from "@/content/public-dentists";
 import type { Locale } from "@/i18n/config";
-import { listDoctors } from "@/modules/doctors/doctor.repository";
 
-export const dynamic = "force-dynamic";
+type DentistsPageProps = { params: Promise<{ locale: Locale }> };
 
-type DentistsPageProps = {
-  params: Promise<{ locale: Locale }>;
-};
+export async function generateMetadata({
+  params,
+}: DentistsPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Dentists" });
+  return buildDentistMetadata(
+    locale,
+    "/dentists",
+    t("directory"),
+    t("directoryDescription"),
+  );
+}
 
 export default async function DentistsPage({ params }: DentistsPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [translations, dentists] = await Promise.all([
-    getTranslations("Dentists"),
-    listDoctors(),
-  ]);
-
+  const t = await getTranslations("Dentists");
   return (
-    <main id="main-content">
-      <section className="border-b border-[var(--line)] bg-[var(--aqua-light)]">
-        <div className="mx-auto grid max-w-7xl items-end gap-10 px-5 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:px-8 lg:py-24">
-          <div>
-            <p className="text-xs font-extrabold tracking-[0.16em] text-[var(--teal-dark)] uppercase">
-              {translations("eyebrow")}
-            </p>
-            <h1 className="mt-4 max-w-4xl text-4xl leading-[1.08] font-extrabold tracking-[-0.05em] text-balance text-[var(--primary-ink)] sm:text-6xl">
-              {translations("title")}
-            </h1>
-            <p className="mt-5 max-w-3xl text-lg leading-8 text-[var(--muted-text)]">
-              {translations("description")}
-            </p>
+    <main id="main-content" className="bg-[var(--aqua-light)]">
+      <DentistBanner locale={locale} t={t} />
+      <div className="mx-auto max-w-7xl px-5 pt-8 pb-12 sm:px-6 sm:pt-11 sm:pb-16 lg:px-8">
+        <section aria-labelledby="dental-specialists">
+          <h2
+            id="dental-specialists"
+            className="mb-6 text-center text-2xl font-extrabold tracking-tight text-[var(--primary-ink)] sm:text-3xl"
+          >
+            {t("specialists")}
+          </h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {publicDentists.map((dentist) => (
+              <DentistTeamCard
+                dentist={dentist}
+                key={dentist.slug}
+                locale={locale}
+                t={t}
+              />
+            ))}
           </div>
-          <div className="rounded-lg border border-[var(--line)] bg-white p-6 shadow-[0_20px_50px_-42px_rgba(7,48,71,0.6)]">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--teal-dark)]">
-              {translations("demoTitle")}
-            </p>
-            <p className="mt-3 text-sm leading-7 text-[var(--muted-text)]">
-              {translations("demoDescription")}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="mx-auto max-w-7xl">
-          <DentistsCarousel
-            dentists={dentists}
-            labels={{
-              carousel: translations("carousel"),
-              demoBadge: translations("demoBadge"),
-              next: translations("next"),
-              previous: translations("previous"),
-              viewProfile: translations("viewProfile"),
-            }}
+        </section>
+        <section
+          aria-labelledby="clinic-leadership"
+          className="mt-8 grid items-center gap-6 rounded-[1.5rem] bg-[var(--primary-ink)] p-5 text-white sm:mt-10 sm:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] sm:p-8"
+        >
+          <DentistPortrait
+            person={clinicLeadership}
             locale={locale}
+            className="aspect-[4/3] sm:aspect-[5/4]"
+            sizes="(min-width: 1280px) 360px, (min-width: 640px) 33vw, 100vw"
           />
-        </div>
-      </section>
-
-      <section className="border-y border-[var(--line)] bg-[var(--aqua)]">
-        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-7 px-5 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>
-            <h2 className="text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl">
-              {translations("noPreferenceTitle")}
+            <p className="text-xs font-extrabold tracking-[0.16em] text-[var(--aqua)] uppercase">
+              {t("clinicLeadership")}
+            </p>
+            <h2
+              id="clinic-leadership"
+              className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"
+            >
+              <bdi>{clinicLeadership.name[locale]}</bdi>
             </h2>
-            <p className="mt-3 max-w-xl leading-7 text-[var(--muted-text)]">
-              {translations("noPreferenceDescription")}
+            <p className="mt-3 w-fit rounded-full bg-[var(--aqua)] px-3 py-1 text-sm font-bold text-[var(--primary-ink)]">
+              {clinicLeadership.designation[locale]}
+            </p>
+            <p className="mt-4 max-w-xl leading-7 text-white/90">
+              {clinicLeadership.introduction[locale]}
             </p>
           </div>
-          <ButtonLink href={`/${locale}/book?dentist=no-preference`}>
-            {translations("noPreferenceAction")}
-          </ButtonLink>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

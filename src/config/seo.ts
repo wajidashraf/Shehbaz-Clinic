@@ -17,6 +17,41 @@ export const languageAlternates = {
   "x-default": localizedHomeUrl("en"),
 };
 
+export function buildDentistMetadata(
+  locale: Locale,
+  path: string,
+  title: string,
+  description: string,
+): Metadata {
+  const canonical = `/${locale}${path}`;
+  const pageTitle = `${title} | ${clinicConfig.name}`;
+  return {
+    title: pageTitle,
+    description,
+    alternates: {
+      canonical,
+      languages: {
+        en: `/en${path}`,
+        ur: `/ur${path}`,
+        "x-default": `/en${path}`,
+      },
+    },
+    openGraph: {
+      title: pageTitle,
+      description,
+      url: canonical,
+      locale: locale === "ur" ? "ur_PK" : "en_PK",
+      images: [socialImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: pageTitle,
+      description,
+      images: [socialImage],
+    },
+  };
+}
+
 type LocaleMetadataCopy = {
   description: string;
   keywords: string[];

@@ -21,7 +21,7 @@ describe("review rotation", () => {
     expect(visibleNames()).toEqual(["larainb Bushra", "Mian Usman"]);
     expect(screen.getByLabelText("4.7 out of 5 stars")).toBeVisible();
     expect(
-      screen.getByText("Based on 150 reviews on Google Maps."),
+      screen.getByText("Based on 166 reviews on Google Maps."),
     ).toBeVisible();
     const pairs = [
       ["Mian Usman", "Mrs Rana"],
