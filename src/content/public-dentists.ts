@@ -1,4 +1,6 @@
 import type { LocalizedText } from "@/content/demo-content";
+import { sobiaPracticeStartYear, sobiaProfile } from "@/content/sobia-profile";
+import { sobiaName } from "@/modules/doctors/sobia-name";
 
 export type PublicDentist = Readonly<{
   slug: string;
@@ -17,31 +19,22 @@ export type PublicDentist = Readonly<{
   }>;
 }>;
 
-export const sobiaPracticeStartYear = 2015;
-
 export const featuredDentist: PublicDentist = {
-  slug: "sobia-ahmed",
-  name: { en: "Dr. Sobia Ahmed", ur: "ڈاکٹر صوبیہ احمد" },
-  designation: { en: "Dental Surgeon", ur: "ڈینٹل سرجن" },
-  introduction: {
-    en: "Dr. Sobia Ahmed is a dental surgeon at Shahbaz Dental Clinic. You can request a visit through the clinic’s appointment form.",
-    ur: "ڈاکٹر صوبیہ احمد شہباز ڈینٹل کلینک میں ڈینٹل سرجن ہیں۔ آپ کلینک کے اپائنٹمنٹ فارم کے ذریعے ملاقات کی درخواست کر سکتے ہیں۔",
-  },
+  slug: "sobia-zulfaqar",
+  name: sobiaName,
+  designation: sobiaProfile.designation,
+  introduction: sobiaProfile.introduction,
   image: "/images/dentists/doctor-sobia-ahmed.png",
   imageAlt: {
-    en: "Illustrated portrait of Dr. Sobia Ahmed",
-    ur: "ڈاکٹر صوبیہ احمد کا خاکہ",
+    en: `Illustrated portrait of ${sobiaName.en}`,
+    ur: `${sobiaName.ur} کا خاکہ`,
   },
-  qualifications: { en: "BDS (Punjab) · RDS", ur: "BDS (Punjab) · RDS" },
-  registrationNumber: "13365-D",
-  areasOfCare: [
-    { en: "Braces", ur: "بریسز" },
-    { en: "Aligners", ur: "الائنرز" },
-    { en: "Root canal treatment", ur: "روٹ کینال کا علاج" },
-  ],
+  qualifications: sobiaProfile.qualifications,
+  registrationNumber: sobiaProfile.registrationNumber,
+  areasOfCare: sobiaProfile.areasOfCare,
   experience: {
-    en: `Practicing since ${sobiaPracticeStartYear}. Former house surgeon at Punjab Dental Hospital, Lahore.`,
-    ur: `${sobiaPracticeStartYear} سے پریکٹس کر رہی ہیں۔ پنجاب ڈینٹل ہسپتال، لاہور میں سابق ہاؤس سرجن۔`,
+    en: `Practicing since ${sobiaPracticeStartYear}. ${sobiaProfile.formerRole.en}`,
+    ur: `${sobiaPracticeStartYear} سے پریکٹس کر رہی ہیں۔ ${sobiaProfile.formerRole.ur}`,
   },
   availability: { days: "daily" },
 };
@@ -114,11 +107,11 @@ export const publicDentists: readonly PublicDentist[] = [
 ];
 
 export const clinicLeadership = {
-  name: { en: "Dr. Ahmed Shahbaz", ur: "ڈاکٹر احمد شہباز" },
+  name: { en: "Dr. Ahmed Mubeen", ur: "ڈاکٹر احمد مبین" },
   designation: { en: "Managing Director", ur: "منیجنگ ڈائریکٹر" },
   introduction: {
-    en: "Dr. Ahmed Shahbaz leads Shahbaz Dental Clinic, with a focus on quality patient care and a welcoming experience for every visitor.",
-    ur: "ڈاکٹر احمد شہباز کلینک کی قیادت کرتے ہیں اور معیاری نگہداشت اور ہر مریض کے لیے خوش آمدید کہنے والے ماحول پر توجہ دیتے ہیں۔",
+    en: "Dr. Ahmed Mubeen leads Shahbaz Dental Clinic, with a focus on quality patient care and a welcoming experience for every visitor.",
+    ur: "ڈاکٹر احمد مبین کلینک کی قیادت کرتے ہیں اور معیاری نگہداشت اور ہر مریض کے لیے خوش آمدید کہنے والے ماحول پر توجہ دیتے ہیں۔",
   },
   image: "/images/dentists/Ahmad.png",
   imageAlt: {

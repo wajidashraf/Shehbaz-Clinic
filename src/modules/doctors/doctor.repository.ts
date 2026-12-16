@@ -6,6 +6,7 @@ import { DentistScheduleModel } from "@/modules/scheduling/dentist-schedule.mode
 import { AppointmentModel } from "@/modules/appointments/appointment.model";
 import { getPakistanDateKey } from "@/modules/scheduling/availability";
 import type { DoctorRecord } from "./doctor.types";
+import { correctStoredSobiaName } from "./sobia-name";
 
 export class DoctorHasFutureAppointmentsError extends Error {
   constructor() {
@@ -18,20 +19,20 @@ function toDoctorRecord(document: unknown): DoctorRecord {
   const value = document as DoctorRecord;
   return {
     id: value.id,
-    name: { ...value.name },
+    name: correctStoredSobiaName(value.id, value.name),
     title: { ...value.title },
     qualification: { ...value.qualification },
     education: { ...value.education },
     registration: { ...value.registration },
-    biography: { ...value.biography },
+    biography: correctStoredSobiaName(value.id, value.biography),
     focusAreas: value.focusAreas.map((focus) => ({ ...focus })),
     languages: { ...value.languages },
     workingDays: { ...value.workingDays },
     image: value.image,
-    imageAlt: { ...value.imageAlt },
+    imageAlt: correctStoredSobiaName(value.id, value.imageAlt),
     featuredImages: value.featuredImages.map((image) => ({
       url: image.url,
-      altText: { ...image.altText },
+      altText: correctStoredSobiaName(value.id, image.altText),
     })),
     isFeatured: value.isFeatured,
     sortOrder: value.sortOrder,
@@ -65,9 +66,12 @@ export async function findDoctorIncludingInactive(
 
 export async function listDoctorNamesIncludingInactive() {
   await connectMongo();
-  const doctors = await DoctorModel.find().select("id name.en").lean();
+  const doctors = await DoctorModel.find().select("id name").lean();
   return Object.fromEntries(
-    doctors.map((doctor) => [doctor.id, doctor.name.en]),
+    doctors.map((doctor) => [
+      doctor.id,
+      correctStoredSobiaName(doctor.id, doctor.name).en,
+    ]),
   ) as Record<string, string>;
 }
 

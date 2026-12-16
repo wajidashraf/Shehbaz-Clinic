@@ -24,7 +24,7 @@ describe("public clinic content", () => {
   it("provides the corrected five-person clinic roster without Dr. Rauf", () => {
     expect(demoDentists).toHaveLength(5);
     expect(demoDentists.map((dentist) => dentist.name.en)).toEqual([
-      "Dr. Sobia Zulfiqar",
+      "Dr. Sobia Zulfaqar",
       "Dr. Amna Baig",
       "Dr. Ahmed Mobeen",
       "Dr. Manzoor Shahbaz",

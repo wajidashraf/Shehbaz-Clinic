@@ -38,7 +38,7 @@ describe("SiteHeader", () => {
     );
   });
 
-  it("renders the exact ordered desktop anchors and booking destination", () => {
+  it("renders the ordered desktop navigation and booking destination", () => {
     render(<SiteHeader labels={englishLabels} locale="en" />);
 
     const navigation = screen.getByRole("navigation", {
@@ -58,7 +58,7 @@ describe("SiteHeader", () => {
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "/en#about",
       "/en#services",
-      "/en#dentist",
+      "/en/dentists",
       "/en#reviews",
       "/en#portfolio",
       "/en#contact",

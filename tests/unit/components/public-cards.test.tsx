@@ -44,12 +44,17 @@ describe("public clinic cards", () => {
     );
 
     expect(screen.getByText("Clinic dentist")).toBeVisible();
-    expect(screen.getByText("Dr. Sobia Zulfiqar")).toBeVisible();
-    expect(screen.getByText("BDS, RDS (Punjab), RDS")).toBeVisible();
-    expect(screen.getByText("PM&DC — 13365-D")).toBeVisible();
+    expect(screen.getByText("Dr. Sobia Zulfaqar")).toBeVisible();
     expect(
-      screen.getByRole("link", { name: "View profile" }),
-    ).toHaveAttribute("href", "/en/dentists/sobia-zulfiqar");
+      screen.getByText(
+        "BDS (Punjab) · RDS · C-Ortho · C-Endo (Braces / Aligners)",
+      ),
+    ).toBeVisible();
+    expect(screen.getByText("PM&DC — 13365-D")).toBeVisible();
+    expect(screen.getByRole("link", { name: "View profile" })).toHaveAttribute(
+      "href",
+      "/en/dentists/sobia-zulfiqar",
+    );
     expect(
       screen.queryByRole("link", { name: /book/i }),
     ).not.toBeInTheDocument();

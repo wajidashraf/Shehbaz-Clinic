@@ -7,7 +7,11 @@ import {
   dentistProfilePath,
 } from "@/components/content/public-dentist-team";
 import { buildDentistMetadata } from "@/config/seo";
-import { findPublicDentist, publicDentists } from "@/content/public-dentists";
+import {
+  featuredDentist,
+  findPublicDentist,
+  publicDentists,
+} from "@/content/public-dentists";
 import type { Locale } from "@/i18n/config";
 
 type DoctorProfilePageProps = {
@@ -15,7 +19,9 @@ type DoctorProfilePageProps = {
 };
 
 const previousSlugs = new Map([
-  ["sobia-zulfiqar", "sobia-ahmed"],
+  ["sobia-zulfiqar", featuredDentist.slug],
+  ["sobia-ahmed", featuredDentist.slug],
+  ["sobia-ahmad", featuredDentist.slug],
   ["amna-baig", "amna-rauf"],
 ]);
 

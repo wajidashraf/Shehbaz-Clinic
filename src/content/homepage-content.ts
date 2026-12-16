@@ -1,18 +1,19 @@
 import { demoDentists } from "@/content/demo-content";
+import { sobiaDoctorId, sobiaName } from "@/modules/doctors/sobia-name";
 import type { DoctorRecord } from "@/modules/doctors/doctor.types";
 
-const sobiaZulfiqar = demoDentists.find(
-  (dentist) => dentist.id === "sobia-zulfiqar",
+const sobiaZulfaqar = demoDentists.find(
+  (dentist) => dentist.id === sobiaDoctorId,
 );
 
-if (!sobiaZulfiqar) {
+if (!sobiaZulfaqar) {
   throw new Error(
-    "The verified Sobia Zulfiqar record is required for the homepage.",
+    `The verified ${sobiaName.en} record is required for the homepage.`,
   );
 }
 
 export const featuredHomepageDentist: DoctorRecord = {
-  ...sobiaZulfiqar,
+  ...sobiaZulfaqar,
   image: "/images/demo/featureDoctor.avif",
   isFeatured: true,
 };

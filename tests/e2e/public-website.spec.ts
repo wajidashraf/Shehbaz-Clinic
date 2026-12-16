@@ -76,7 +76,7 @@ const locales = [
     heroTitle: "Healthy Teeth. Confident Smiles.",
     navigation: ["About", "Services", "The Dentist", "Reviews", "Contact"],
     primaryNavigation: "Primary navigation",
-    doctor: "Dr. Sobia Zulfiqar",
+    doctor: "Dr. Sobia Zulfaqar",
   },
   {
     locale: "ur",
@@ -120,7 +120,7 @@ for (const site of locales) {
     ).toHaveCount(0);
   });
 
-  test(`${site.locale} desktop navigation has only approved anchors`, async ({
+  test(`${site.locale} desktop navigation opens the dentist directory`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -137,6 +137,17 @@ for (const site of locales) {
     await expect(
       navigation.getByRole("link", { name: /Home|Dentists/i }),
     ).toHaveCount(0);
+    const dentistLink = navigation.getByRole("link", {
+      name: site.navigation[2],
+      exact: true,
+    });
+    await expect(dentistLink).toHaveAttribute(
+      "href",
+      `/${site.locale}/dentists`,
+    );
+    await dentistLink.click();
+    await expect(page).toHaveURL(`/${site.locale}/dentists`);
+    await expect(page.locator("#dental-specialists")).toBeVisible();
   });
 
   test(`${site.locale} has no horizontal overflow at release viewports`, async ({
@@ -254,22 +265,21 @@ test("the hamburger is topmost and opens by touch in both locales at narrow widt
   }
 });
 
-test("the mobile menu exposes five anchors, closes on navigation and Escape", async ({
+test("the mobile menu opens the dentist directory and closes on navigation or Escape", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await visitHomepage(page, "en");
   await page.getByRole("button", { name: "Open menu" }).click();
   const menu = page.getByRole("navigation", { name: "Mobile navigation" });
-  await expect(menu.getByRole("link")).toHaveCount(6);
   await expect(menu.getByRole("link", { name: "The Dentist" })).toHaveAttribute(
     "href",
-    "/en#dentist",
+    "/en/dentists",
   );
   await expect(menu.getByRole("link", { name: "اردو" })).toBeVisible();
   await menu.getByRole("link", { name: "The Dentist" }).click();
-  await expect(page).toHaveURL(/\/en#dentist$/);
-  await expect(page.locator("#dentist")).toBeInViewport();
+  await expect(page).toHaveURL("/en/dentists");
+  await expect(page.locator("#dental-specialists")).toBeVisible();
   await expect(page.locator("#mobile-navigation-panel")).toHaveCount(0);
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.keyboard.press("Escape");

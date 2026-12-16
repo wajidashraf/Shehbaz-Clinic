@@ -5,6 +5,7 @@ import {
   HiOutlineUserGroup,
 } from "react-icons/hi2";
 import { clinicConfig } from "@/config/public-config";
+import { sobiaPracticeStartYear } from "@/content/sobia-profile";
 
 type ClinicHighlightsProps = {
   locale: "en" | "ur";
@@ -21,7 +22,7 @@ const clinicHighlightsCopy = {
       },
       {
         icon: HiOutlineUserGroup,
-        title: "10–11 Years",
+        title: `Since ${sobiaPracticeStartYear}`,
         description: "Clinical Experience",
       },
       { icon: HiOutlineClock, title: "9AM - 8PM", description: "Open Daily" },
@@ -42,7 +43,7 @@ const clinicHighlightsCopy = {
       },
       {
         icon: HiOutlineUserGroup,
-        title: "10–11 سال",
+        title: `${sobiaPracticeStartYear} سے`,
         description: "طبی تجربہ",
       },
       {

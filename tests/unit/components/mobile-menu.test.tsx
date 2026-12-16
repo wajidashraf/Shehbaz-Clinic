@@ -88,6 +88,9 @@ describe("MobileMenu", () => {
 
     expect(navigation).toHaveTextContent("ہمارے بارے میں");
     expect(navigation).toHaveTextContent("مریضوں کے تاثرات");
+    expect(
+      within(navigation).getByRole("link", { name: "ڈینٹسٹ" }),
+    ).toHaveAttribute("href", "/ur/dentists");
     expect(navigation).not.toHaveTextContent(/Ã˜|Ã™|Ã›/);
   });
 });

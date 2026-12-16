@@ -1,4 +1,6 @@
+import { sobiaProfile } from "@/content/sobia-profile";
 import type { Locale } from "@/i18n/config";
+import { sobiaDoctorId, sobiaName } from "@/modules/doctors/sobia-name";
 import type { DoctorRecord } from "@/modules/doctors/doctor.types";
 
 export type LocalizedText = Readonly<Record<Locale, string>>;
@@ -250,38 +252,23 @@ export const demoServices: readonly DemoService[] = [
 
 export const demoDentists: readonly DemoDentist[] = [
   {
-    id: "sobia-zulfiqar",
-    name: { en: "Dr. Sobia Zulfiqar", ur: "ڈاکٹر صوبیہ ذوالفقار" },
-    title: {
-      en: "Dental Surgeon",
-      ur: "ڈینٹل سرجن",
+    id: sobiaDoctorId,
+    name: sobiaName,
+    title: sobiaProfile.designation,
+    qualification: sobiaProfile.qualifications,
+    education: sobiaProfile.formerRole,
+    registration: {
+      en: `PM&DC — ${sobiaProfile.registrationNumber}`,
+      ur: `PM&DC — ${sobiaProfile.registrationNumber}`,
     },
-    qualification: {
-      en: "BDS, RDS (Punjab), RDS",
-      ur: "BDS, RDS (Punjab), RDS",
-    },
-    education: {
-      en: "Akhtar House, Punjab Dental Hospital, Lahore",
-      ur: "اختر ہاؤس، پنجاب ڈینٹل ہسپتال، لاہور",
-    },
-    registration: { en: "PM&DC — 13365-D", ur: "PM&DC — 13365-D" },
-    biography: {
-      en: "Dr. Sobia Zulfiqar is a dental surgeon specializing in orthodontics and endodontics, offering braces, aligners, and root canal treatment for patients of all ages.",
-      ur: "ڈاکٹر صوبیہ ذوالفقار آرتھوڈانٹکس اور اینڈوڈانٹکس میں مہارت رکھنے والی ڈینٹل سرجن ہیں، جو ہر عمر کے مریضوں کے لیے بریسز، الائنرز اور روٹ کینال علاج فراہم کرتی ہیں۔",
-    },
-    focusAreas: [
-      {
-        en: "C-Ortho / C-Endo (Braces & Aligners)",
-        ur: "C-Ortho / C-Endo (بریسز اور الائنرز)",
-      },
-      { en: "Root canal treatment", ur: "روٹ کینال علاج" },
-    ],
+    biography: sobiaProfile.introduction,
+    focusAreas: sobiaProfile.areasOfCare,
     languages: { en: "", ur: "" },
     workingDays: { en: "", ur: "" },
     image: "/images/dentists/sobia-ahmad.webp",
     imageAlt: {
-      en: "Portrait of Dr. Sobia Zulfiqar",
-      ur: "ڈاکٹر صوبیہ ذوالفقار کی تصویر",
+      en: `Portrait of ${sobiaName.en}`,
+      ur: `${sobiaName.ur} کی تصویر`,
     },
     featuredImages: [],
     isFeatured: false,
@@ -363,13 +350,13 @@ export const demoDentists: readonly DemoDentist[] = [
   {
     id: "manzoor-shahbaz",
     name: { en: "Dr. Manzoor Shahbaz", ur: "ڈاکٹر منظور شہباز" },
-    title: { en: "Chief Executive Officer", ur: "چیف ایگزیکٹو آفیسر" },
+    title: { en: "Founder, CEO & Owner", ur: "بانی، چیف ایگزیکٹو آفیسر اور مالک" },
     qualification: { en: "", ur: "" },
     education: { en: "", ur: "" },
     registration: { en: "", ur: "" },
     biography: {
-      en: "Dr. Manzoor Shahbaz is the Chief Executive Officer of Shahbaz Dental Clinic.",
-      ur: "ڈاکٹر منظور شہباز شہباز ڈینٹل کلینک کے چیف ایگزیکٹو آفیسر ہیں۔",
+      en: "Dr. Manzoor Shahbaz established Shahbaz Dental Clinic in the 1980s to bring dependable dental care to Samundri. He built a welcoming, professional practice where patients and families can feel comfortable, ask questions, and receive clear guidance about their treatment.",
+      ur: "ڈاکٹر منظور شہباز نے 1980 کی دہائی میں شہباز ڈینٹل کلینک قائم کیا تاکہ سمندری کے لوگوں کو دانتوں کے قابلِ اعتماد علاج کی سہولت مل سکے۔ انہوں نے کلینک میں ایک دوستانہ اور پیشہ ورانہ ماحول بنایا، جہاں مریض اور ان کے اہلِ خانہ اطمینان سے سوال پوچھ سکتے ہیں اور علاج کے بارے میں واضح رہنمائی حاصل کر سکتے ہیں۔",
     },
     focusAreas: [],
     languages: { en: "", ur: "" },

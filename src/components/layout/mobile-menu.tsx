@@ -72,7 +72,7 @@ export function MobileMenu({ labels, locale }: MobileMenuProps) {
       label: labels.services,
     },
     {
-      href: `${localeRoot}#dentist`,
+      href: `${localeRoot}/dentists`,
       label: labels.theDentist,
     },
     {

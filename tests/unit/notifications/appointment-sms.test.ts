@@ -17,14 +17,14 @@ describe("appointment SMS", () => {
   it("includes the confirmed appointment details in English", () => {
     expect(
       appointmentSmsText({
-        dentistName: "Dr. Sobia Zulfiqar",
+        dentistName: "Dr. Sobia Zulfaqar",
         locale: "en",
         publicReference: "SDC-2026-ABC123",
         serviceName: "Dental consultation",
         startAtUtc: new Date("2026-09-01T05:00:00.000Z"),
       }),
     ).toBe(
-      "Shahbaz Dental Clinic: Appointment SDC-2026-ABC123 is confirmed. Dental consultation with Dr. Sobia Zulfiqar on 1 Sept 2026 at 10:00 am. Call 041-3420001.",
+      "Shahbaz Dental Clinic: Appointment SDC-2026-ABC123 is confirmed. Dental consultation with Dr. Sobia Zulfaqar on 1 Sept 2026 at 10:00 am. Call 041-3420001.",
     );
   });
 
@@ -47,7 +47,7 @@ describe("appointment SMS", () => {
   it("uses the requested date and follow-up note when no time is assigned", () => {
     expect(
       appointmentSmsText({
-        dentistName: "Dr. Sobia Zulfiqar",
+        dentistName: "Dr. Sobia Zulfaqar",
         locale: "en",
         publicReference: "SDC-2026-DATE01",
         requestedDateKey: "2026-08-31",

@@ -25,16 +25,25 @@ describe("FeaturedDoctorSection", () => {
       const featuredCard = within(cards[0]!);
       expect(
         featuredCard.getByRole("heading", {
-          name: locale === "ur" ? "ڈاکٹر صوبیہ ذوالفقار" : "Dr. Sobia Zulfiqar",
+          name: locale === "ur" ? "ڈاکٹر صوبیہ ذوالفقار" : "Dr. Sobia Zulfaqar",
         }),
       ).toBeVisible();
       expect(featuredCard.getByRole("img")).toHaveAttribute(
         "src",
         expect.stringContaining("featureDoctor.avif"),
       );
-      expect(featuredCard.getByText("BDS, RDS (Punjab), RDS")).toBeVisible();
+      expect(
+        featuredCard.getByText(/BDS \(Punjab\) · RDS · C-Ortho · C-Endo/),
+      ).toBeVisible();
+      expect(
+        featuredCard.getByText(
+          locale === "ur"
+            ? "ڈینٹل سرجن اور کلینک انچارج"
+            : "Dental Surgeon & Clinic In-Charge",
+        ),
+      ).toBeVisible();
       expect(featuredCard.getByText("PM&DC — 13365-D")).toBeVisible();
-      expect(featuredCard.getByText(/2015/)).toBeVisible();
+      expect(featuredCard.getByText(/2012/)).toBeVisible();
       expect(
         featuredCard.getByRole("link", {
           name: locale === "ur" ? "مشاورت بک کریں" : "Book Consultation",

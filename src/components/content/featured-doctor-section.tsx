@@ -6,11 +6,8 @@ import {
 } from "@/components/content/public-dentist-team";
 import { getLocalizedText } from "@/content/demo-content";
 import { featuredHomepageDentist as doctor } from "@/content/homepage-content";
-import {
-  featuredDentist,
-  publicDentists,
-  sobiaPracticeStartYear,
-} from "@/content/public-dentists";
+import { featuredDentist, publicDentists } from "@/content/public-dentists";
+import { sobiaPracticeStartYear } from "@/content/sobia-profile";
 import type { Locale } from "@/i18n/config";
 
 export function FeaturedDoctorSection({

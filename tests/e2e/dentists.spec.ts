@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 const localizedNames = {
-  en: ["Dr. Sobia Ahmed", "Dr. Amna Rauf", "Dr. Rana Muhammad Adnan"],
-  ur: ["ڈاکٹر صوبیہ احمد", "ڈاکٹر آمنہ رؤف", "ڈاکٹر رانا محمد عدنان"],
+  en: ["Dr. Sobia Zulfaqar", "Dr. Amna Rauf", "Dr. Rana Muhammad Adnan"],
+  ur: ["ڈاکٹر صوبیہ ذوالفقار", "ڈاکٹر آمنہ رؤف", "ڈاکٹر رانا محمد عدنان"],
 };
-const slugs = ["sobia-ahmed", "amna-rauf", "rana-muhammad-adnan"];
+const slugs = ["sobia-zulfaqar", "amna-rauf", "rana-muhammad-adnan"];
 const registrationNumbers = ["13365-D", "13463-D", "10972-D"];
 
 for (const locale of ["en", "ur"] as const) {
@@ -26,14 +26,36 @@ for (const locale of ["en", "ur"] as const) {
     const daily = urdu ? "ہفتے کے ساتوں دن" : "7 days a week";
     const experienceDetails = urdu
       ? [
-          /2015 سے پریکٹس/,
+          /2012 سے پریکٹس/,
           /شریف میڈیکل اینڈ ڈینٹل کالج/,
           /کنگ ایڈورڈ میڈیکل یونیورسٹی/,
         ]
       : [
-          /Practicing since 2015/,
+          /Practicing since 2012/,
           /Sharif Medical and Dental College/,
           /King Edward Medical University/,
+        ];
+    const sobiaRole = urdu
+      ? "ڈینٹل سرجن اور کلینک انچارج"
+      : "Dental Surgeon & Clinic In-Charge";
+    const sobiaCare = urdu
+      ? [
+          "بریسز اور شفاف الائنرز",
+          "روٹ کینال کا علاج",
+          "دانتوں کے کراؤن",
+          "کمپوزٹ سے دانتوں کی بحالی",
+          "روشنی سے سخت ہونے والی فلنگ (لیزر فلنگ)",
+          "دانتوں کی سفیدی",
+          "اسکیلنگ اور پالش",
+        ]
+      : [
+          "Braces & clear aligners",
+          "Root canal treatment (RCT)",
+          "Dental crowns",
+          "Composite restorations",
+          "Light-cured fillings ( Laser filling )",
+          "Teeth whitening",
+          "Scaling & polishing",
         ];
     const main = page.getByRole("main");
     const checkOverflow = () =>
@@ -43,6 +65,9 @@ for (const locale of ["en", "ur"] as const) {
     await page.goto(`/${locale}`);
     await expect(page.locator("html")).toHaveAttribute("dir", direction);
     const featured = page.locator("#dentist");
+    await expect(
+      featured.getByRole("article").first().getByText(/2012/),
+    ).toBeVisible();
     await expect(
       featured.getByRole("link", { name: profileAction }),
     ).toHaveCount(2);
@@ -99,13 +124,9 @@ for (const locale of ["en", "ur"] as const) {
     await expect(
       main.getByRole("article").first().getByRole("img"),
     ).toHaveAttribute("src", /doctor-sobia-ahmed\.png/);
-    await expect(
-      main.getByRole("article").first().getByRole("listitem"),
-    ).toHaveText(
-      urdu
-        ? ["بریسز", "الائنرز", "روٹ کینال کا علاج"]
-        : ["Braces", "Aligners", "Root canal treatment"],
-    );
+    const sobiaCard = main.getByRole("article").first();
+    await expect(sobiaCard.getByText(sobiaRole, { exact: true })).toBeVisible();
+    await expect(sobiaCard.getByRole("listitem")).toHaveText(sobiaCare);
     await expect(
       main.getByRole("article").nth(1).getByRole("listitem"),
     ).toHaveText(
@@ -114,10 +135,36 @@ for (const locale of ["en", "ur"] as const) {
         : ["General dental care", "Dental check-ups", "Treatment planning"],
     );
     const leadership = main.getByRole("region", {
-      name: urdu ? "ڈاکٹر احمد شہباز" : "Dr. Ahmed Shahbaz",
+      name: urdu ? "ڈاکٹر احمد مبین" : "Dr. Ahmed Mubeen",
     });
     await expect(leadership).toBeVisible();
+    await expect(
+      leadership.getByText(urdu ? "منیجنگ ڈائریکٹر" : "Managing Director", {
+        exact: true,
+      }),
+    ).toBeVisible();
     await expect(leadership.getByRole("link")).toHaveCount(0);
+    const owner = main.getByRole("region", {
+      name: urdu ? "ڈاکٹر منظور شہباز" : "Dr. Manzoor Shahbaz",
+    });
+    await expect(owner).toBeVisible();
+    await expect(
+      owner.getByText(
+        urdu ? "بانی، چیف ایگزیکٹو آفیسر اور مالک" : "Founder, CEO & Owner",
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await expect(
+      owner.getByText(
+        urdu
+          ? /1980 کی دہائی/
+          : /established Shahbaz Dental Clinic in the 1980s/,
+      ),
+    ).toBeVisible();
+    await expect(
+      main.locator("#clinic-leadership + #clinic-owner"),
+    ).toBeVisible();
+    await expect(owner.getByRole("img")).toHaveAttribute("src", /shahbaz\.png/);
     await expect(main.getByText(sundaySchedule)).toBeVisible();
     await expect(main.getByText(daily)).toHaveCount(2);
     expect(await checkOverflow()).toBe(true);
@@ -180,6 +227,12 @@ for (const locale of ["en", "ur"] as const) {
         }),
       ).toBeVisible();
       await expect(profile.getByText(experienceDetails[index]!)).toBeVisible();
+      if (index === 0) {
+        await expect(
+          profile.getByText(sobiaRole, { exact: true }),
+        ).toBeVisible();
+        await expect(profile.getByRole("listitem")).toHaveText(sobiaCare);
+      }
       const other = main.getByRole("region", {
         name: urdu ? "دیگر ڈینٹل ماہرین" : "Other Dental Specialists",
       });
@@ -216,6 +269,9 @@ for (const locale of ["en", "ur"] as const) {
       .click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await expect(page).toHaveURL(new RegExp(`${directory}/amna-rauf$`));
+
+    await page.goto(`${directory}/sobia-ahmed`);
+    await expect(page).toHaveURL(new RegExp(`${directory}/sobia-zulfaqar$`));
 
     const unknown = await page.goto(`${directory}/unknown-dentist`);
     expect(unknown?.status()).toBe(404);

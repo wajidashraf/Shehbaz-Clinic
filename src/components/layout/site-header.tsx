@@ -113,7 +113,7 @@ export function SiteHeader({ labels, locale }: SiteHeaderProps) {
 
                   <Link
                     className={desktopNavLinkClass}
-                    href={`${localeRoot}#dentist`}
+                    href={`${localeRoot}/dentists`}
                   >
                     {labels.theDentist}
                   </Link>

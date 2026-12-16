@@ -20,7 +20,7 @@ describe("DentistsCarousel", () => {
     );
 
     const carousel = screen.getByRole("region", { name: "Clinic dentists" });
-    expect(screen.getByText("Dr. Sobia Zulfiqar")).toBeVisible();
+    expect(screen.getByText("Dr. Sobia Zulfaqar")).toBeVisible();
     expect(screen.getByText("Dr. Amna Baig")).toBeInTheDocument();
     expect(screen.getByText("Dr. Ahmed Mobeen")).toBeInTheDocument();
     expect(carousel.querySelectorAll("[data-embla-slide]")).toHaveLength(3);

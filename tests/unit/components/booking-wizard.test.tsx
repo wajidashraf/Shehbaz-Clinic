@@ -228,7 +228,7 @@ describe("BookingWizard", () => {
       screen.getByRole("option", { name: "Dr. Rana Muhammad Adnan" }),
     ).toBeVisible();
     expect(
-      screen.queryByRole("option", { name: "Dr. Sobia Zulfiqar" }),
+      screen.queryByRole("option", { name: "Dr. Sobia Zulfaqar" }),
     ).not.toBeInTheDocument();
   });
 });
