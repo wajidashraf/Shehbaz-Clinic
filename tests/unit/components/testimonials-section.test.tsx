@@ -53,7 +53,7 @@ describe("TestimonialsSection", () => {
     expect(screen.getByText("لرینب بشریٰ")).toBeVisible();
     expect(screen.getByText("میاں عثمان")).toBeVisible();
     expect(
-      screen.getByText("گوگل میپس پر 166 جائزوں کی بنیاد پر۔"),
+      screen.getByText("گوگل میپس پر 174 جائزوں کی بنیاد پر۔"),
     ).toBeVisible();
     expect(
       screen.getByRole("link", { name: "گوگل پر تمام جائزے دیکھیں" }),
