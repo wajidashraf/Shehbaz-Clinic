@@ -40,21 +40,25 @@ for (const locale of ["en", "ur"] as const) {
       : "Dental Surgeon & Clinic In-Charge";
     const sobiaCare = urdu
       ? [
+          "دانتوں کی عمومی نگہداشت",
+          "دانتوں کا معائنہ",
+          "دانتوں کے کراؤن",
+          "دانتوں کی سفیدی",
           "بریسز اور شفاف الائنرز",
           "روٹ کینال کا علاج",
-          "دانتوں کے کراؤن",
           "کمپوزٹ سے دانتوں کی بحالی",
           "روشنی سے سخت ہونے والی فلنگ (لیزر فلنگ)",
-          "دانتوں کی سفیدی",
           "اسکیلنگ اور پالش",
         ]
       : [
+          "General dental care",
+          "Dental check-ups",
+          "Dental crowns",
+          "Teeth whitening",
           "Braces & clear aligners",
           "Root canal treatment (RCT)",
-          "Dental crowns",
           "Composite restorations",
           "Light-cured fillings ( Laser filling )",
-          "Teeth whitening",
           "Scaling & polishing",
         ];
     const main = page.getByRole("main");
@@ -126,7 +130,8 @@ for (const locale of ["en", "ur"] as const) {
     ).toHaveAttribute("src", /doctor-sobia-ahmed\.png/);
     const sobiaCard = main.getByRole("article").first();
     await expect(sobiaCard.getByText(sobiaRole, { exact: true })).toBeVisible();
-    await expect(sobiaCard.getByRole("listitem")).toHaveText(sobiaCare);
+    const sobiaCareItems = sobiaCard.getByRole("listitem");
+    await expect(sobiaCareItems).toHaveText(sobiaCare);
     await expect(
       main.getByRole("article").nth(1).getByRole("listitem"),
     ).toHaveText(
@@ -171,11 +176,22 @@ for (const locale of ["en", "ur"] as const) {
     const grid = main.getByRole("article").first().locator("..");
     for (const [width, columns] of [
       [320, 1],
+      [640, 2],
       [768, 2],
       [1440, 3],
     ] as const) {
       await page.setViewportSize({ width, height: 900 });
       expect(await checkOverflow()).toBe(true);
+      const careRowTops = await sobiaCareItems.evaluateAll((items) =>
+        items.map((item) => item.getBoundingClientRect().top),
+      );
+      if (width >= 768) {
+        expect(careRowTops[0]).toBe(careRowTops[1]);
+        expect(careRowTops[2]).toBe(careRowTops[3]);
+        expect(new Set(careRowTops).size).toBe(7);
+      } else {
+        expect(new Set(careRowTops).size).toBe(sobiaCare.length);
+      }
       expect(
         await grid.evaluate(
           (element) =>
@@ -242,6 +258,16 @@ for (const locale of ["en", "ur"] as const) {
       await expect(
         other.getByRole("heading", { name: names[index]! }),
       ).toHaveCount(0);
+      for (const card of await other.getByRole("article").all()) {
+        const [portrait, name, role] = await Promise.all([
+          card.getByRole("img").boundingBox(),
+          card.getByRole("heading").boundingBox(),
+          card.locator("p").first().boundingBox(),
+        ]);
+        expect(portrait).not.toBeNull();
+        expect(name!.y).toBeLessThan(portrait!.y + portrait!.height);
+        expect(role!.y).toBeGreaterThanOrEqual(portrait!.y + portrait!.height);
+      }
       await expect(
         profile.getByRole("link", { name: bookAction }),
       ).toHaveAttribute("href", `/${locale}/book`);

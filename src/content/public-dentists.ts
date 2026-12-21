@@ -12,6 +12,7 @@ export type PublicDentist = Readonly<{
   qualifications?: LocalizedText;
   registrationNumber?: string;
   areasOfCare?: readonly LocalizedText[];
+  pairedCareRows?: number;
   experience?: LocalizedText;
   availability?: Readonly<{
     days: "daily" | "sundayOnly";
@@ -32,6 +33,7 @@ export const featuredDentist: PublicDentist = {
   qualifications: sobiaProfile.qualifications,
   registrationNumber: sobiaProfile.registrationNumber,
   areasOfCare: sobiaProfile.areasOfCare,
+  pairedCareRows: 2,
   experience: {
     en: `Practicing since ${sobiaPracticeStartYear}. ${sobiaProfile.formerRole.en}`,
     ur: `${sobiaPracticeStartYear} سے پریکٹس کر رہی ہیں۔ ${sobiaProfile.formerRole.ur}`,

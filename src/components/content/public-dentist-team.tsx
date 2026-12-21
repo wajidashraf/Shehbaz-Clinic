@@ -113,44 +113,58 @@ export function DentistTeamCard({
   t,
   compact = false,
 }: DentistCardProps & { compact?: boolean }) {
+  const pairedCareItems = (dentist.pairedCareRows ?? 0) * 2;
+  const careLayout = pairedCareItems
+    ? "md:grid-cols-2 md:gap-x-3"
+    : compact
+      ? "md:flex md:flex-wrap md:gap-x-4"
+      : "";
+
   return (
     <article className="flex h-full min-w-0 flex-col rounded-2xl border border-[var(--line)] bg-white p-4 shadow-[0_18px_32px_-25px_rgba(7,48,71,0.4)] sm:p-5">
       <div
         className={
           compact
-            ? "grid grid-cols-[clamp(5rem,28%,9rem)_minmax(0,1fr)] items-start gap-x-3.5 gap-y-3 sm:gap-x-5"
+            ? "grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-x-3 gap-y-3 md:grid-cols-[clamp(5rem,28%,9rem)_minmax(0,1fr)] md:gap-x-5"
             : ""
         }
       >
         <DentistPortrait
           person={dentist}
           locale={locale}
-          className={compact ? "aspect-square sm:row-span-2" : "aspect-[16/10]"}
+          className={compact ? "aspect-square md:row-span-2" : "aspect-[16/10]"}
           sizes={
             compact
-              ? "144px"
+              ? "(min-width: 768px) 144px, 64px"
               : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
           }
         />
-        <div className={compact ? "min-w-0" : "mt-4"}>
-          <h3 className="mb-2 text-lg leading-tight font-extrabold text-[var(--primary-ink)] sm:text-xl">
+        <div className={compact ? "contents md:block md:min-w-0" : "mt-4"}>
+          <h3
+            className={`text-lg leading-tight font-extrabold text-[var(--primary-ink)] sm:text-xl ${compact ? "min-w-0 self-center md:mb-2" : "mb-2"}`}
+          >
             <bdi>{dentist.name[locale]}</bdi>
           </h3>
-          <Designation text={dentist.designation[locale]} />
-          {dentist.qualifications && (
-            <p className="mt-2.5 text-sm font-bold text-[var(--muted-text)]">
-              <bdi>{dentist.qualifications[locale]}</bdi>
-            </p>
-          )}
+          <div className={compact ? "col-span-2" : undefined}>
+            <Designation text={dentist.designation[locale]} />
+            {dentist.qualifications && (
+              <p className="mt-2.5 text-sm font-bold text-[var(--muted-text)]">
+                <bdi>{dentist.qualifications[locale]}</bdi>
+              </p>
+            )}
+          </div>
         </div>
         {dentist.areasOfCare?.length ? (
           <ul
             aria-label={t("focusAreas")}
-            className={`text-sm leading-relaxed text-[var(--primary-ink)] ${compact ? "col-span-2 flex flex-wrap gap-x-4 gap-y-1.5 sm:col-span-1 sm:col-start-2" : "mt-3 space-y-1.5"}`}
+            className={`grid gap-y-1.5 text-sm leading-relaxed text-[var(--primary-ink)] ${compact ? "col-span-2 md:col-span-1 md:col-start-2" : "mt-3"} ${careLayout}`}
             role="list"
           >
-            {dentist.areasOfCare.map((area) => (
-              <li className="flex items-start gap-2" key={area.en}>
+            {dentist.areasOfCare.map((area, index) => (
+              <li
+                className={`flex items-start gap-2 ${pairedCareItems && index >= pairedCareItems ? "md:col-span-full" : ""}`}
+                key={area.en}
+              >
                 <HiCheck
                   aria-hidden="true"
                   className="mt-0.5 size-4 shrink-0 text-[var(--teal-dark)]"

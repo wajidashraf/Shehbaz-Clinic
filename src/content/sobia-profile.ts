@@ -21,15 +21,17 @@ export const sobiaProfile = {
     ur: `${sobiaName.ur} شہباز ڈینٹل کلینک میں ڈینٹل سرجن اور کلینک انچارج ہیں۔ وہ دانتوں کی ترتیب، جڑوں کے علاج، بحالی، خوبصورتی اور حفاظتی نگہداشت کی خدمات فراہم کرتی ہیں۔`,
   },
   areasOfCare: [
+    { en: "General dental care", ur: "دانتوں کی عمومی نگہداشت" },
+    { en: "Dental check-ups", ur: "دانتوں کا معائنہ" },
+    { en: "Dental crowns", ur: "دانتوں کے کراؤن" },
+    { en: "Teeth whitening", ur: "دانتوں کی سفیدی" },
     { en: "Braces & clear aligners", ur: "بریسز اور شفاف الائنرز" },
     { en: "Root canal treatment (RCT)", ur: "روٹ کینال کا علاج" },
-    { en: "Dental crowns", ur: "دانتوں کے کراؤن" },
     { en: "Composite restorations", ur: "کمپوزٹ سے دانتوں کی بحالی" },
     {
       en: "Light-cured fillings ( Laser filling )",
       ur: "روشنی سے سخت ہونے والی فلنگ (لیزر فلنگ)",
     },
-    { en: "Teeth whitening", ur: "دانتوں کی سفیدی" },
     { en: "Scaling & polishing", ur: "اسکیلنگ اور پالش" },
   ],
 } as const;
